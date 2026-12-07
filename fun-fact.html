@@ -4,7 +4,410 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fun Fact | Flaky Bubbles</title>
+<meta name="description" content="FlakyBubbles Play Club: take the pet paw-sonality quiz, find your pet's spa match, play the memory game and more.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{colors:{brand:{peach:'#FDEED9',gold:'#735c00',amber:'#FFC861',cream:'#FAF7F2',warm:'#F5F0E8',sage:'#5F856F',dark:'#456553',light:'#EBF3EE',border:'#D3E2D8',ink:'#212B26',muted:'#627068'}},fontFamily:{serif:['"Playfair Display"','serif'],sans:['"Plus Jakarta Sans"','sans-serif']}}}}
+</script>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-size:17px;line-height:1.65}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #5F856F;outline-offset:2px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.floaty{animation:floaty 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.floaty{animation:none}html{scroll-behavior:auto}}
+
+/* Footer */
+.flink{position:relative;display:inline-flex;align-items:center;gap:.65rem;color:rgba(255,255,255,.78);transition:color .25s}
+.flink:hover{color:#fff}
+.flink::after{content:"";position:absolute;left:1.65rem;bottom:-3px;height:1px;width:0;background:#fff;transition:width .3s}
+.flink:hover::after{width:calc(100% - 1.65rem)}
+.flink-icon{width:15px;height:15px;flex:none;color:#C8A265;transition:transform .25s,color .25s}
+.flink:hover .flink-icon{transform:translateX(3px);color:#fff}
+.fhead{font-family:"Playfair Display",serif;font-weight:700;font-size:1.125rem;color:#fff;margin-bottom:1.1rem;padding-bottom:.7rem;position:relative}
+.fhead::after{content:"";position:absolute;left:0;bottom:0;width:2rem;height:2px;border-radius:2px;background:#C8A265}
+
+/* App store badges */
+.store-badge{display:inline-flex;align-items:center;gap:.7rem;min-width:11.5rem;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.22);border-radius:.8rem;padding:.55rem 1.1rem .55rem .9rem;color:#fff;line-height:1.15;transition:background .25s,transform .25s,border-color .25s}
+.store-badge:hover{background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.5);transform:translateY(-2px)}
+.store-badge svg{width:1.7rem;height:1.7rem;flex:none}
+.store-badge small{display:block;font-size:.65rem;letter-spacing:.02em;color:rgba(255,255,255,.85)}
+.store-badge b{display:block;font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+
+/* "More" dropdown (click to open) */
+.more-menu{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+.more-menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .2s ease}
+#moreBtn svg{transition:transform .25s ease}
+#moreBtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.more-menu,#moreBtn svg{transition:none}}
+
+
+</style>
 </head>
-<body>
+
+<body id="top" class="bg-brand-cream text-brand-ink font-sans antialiased">
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 bg-brand-cream/95 backdrop-blur border-b border-brand-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <a href="index.html" class="flex items-center shrink-0">
+      <img src="logo.png" alt="FlakyBubbles - Organic Pet Spa" class="h-11 sm:h-12 w-auto object-contain">
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-0.5 text-[13px] font-medium" aria-label="Main">
+      <a href="index.html" class="px-3 py-2 rounded-md hover:bg-brand-light">Home</a>
+      <a href="about.html" class="px-3 py-2 rounded-md hover:bg-brand-light">About Us</a>
+      <div class="relative group">
+        <button class="px-3 py-2 rounded-md hover:bg-brand-light flex items-center gap-1" aria-haspopup="true">Plans
+          <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor"><path d="M5 7l5 6 5-6z"/></svg></button>
+        <div class="absolute left-0 top-full pt-2 hidden group-hover:block group-focus-within:block z-50">
+          <div class="w-52 bg-white border border-brand-border rounded-xl shadow-lg p-1.5">
+            <a href="membership.html" class="block px-3 py-2 rounded-lg hover:bg-brand-light">Membership</a>
+            <a href="packages.html" class="block px-3 py-2 rounded-lg hover:bg-brand-light">Packages</a>
+          </div>
+        </div>
+      </div>
+      <a href="shop.html" class="px-3 py-2 rounded-md hover:bg-brand-light">Shop</a>
+      <div class="relative group">
+        <button class="px-3 py-2 rounded-md hover:bg-brand-light flex items-center gap-1" aria-haspopup="true">Services
+          <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor"><path d="M5 7l5 6 5-6z"/></svg></button>
+        <div class="absolute left-0 top-full pt-2 hidden group-hover:block group-focus-within:block z-50">
+          <div class="w-52 bg-white border border-brand-border rounded-xl shadow-lg p-1.5">
+            <a href="service-grooming.html" class="block px-3 py-2 rounded-lg hover:bg-brand-light">Pet Grooming</a>
+            <a href="service-daycare.html" class="block px-3 py-2 rounded-lg hover:bg-brand-light">Pet DayCare</a>
+            <a href="service-hotel.html" class="block px-3 py-2 rounded-lg hover:bg-brand-light">Pet Hotel</a>
+            <a href="service-transport.html" class="block px-3 py-2 rounded-lg hover:bg-brand-light">Pet Transport</a>
+          </div>
+        </div>
+      </div>
+      <a href="events.html" class="px-3 py-2 rounded-md hover:bg-brand-light">Events</a>
+      <a href="contact.html" class="px-3 py-2 rounded-md hover:bg-brand-light">Contact</a>
+      <div class="relative" id="moreWrap">
+        <button id="moreBtn" type="button" class="px-3 py-2 rounded-md bg-brand-light text-brand-dark font-semibold flex items-center gap-1" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">More
+          <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor"><path d="M5 7l5 6 5-6z"/></svg></button>
+        <div id="moreMenu" class="more-menu absolute right-0 top-full pt-2 z-50">
+          <div class="w-52 bg-white border border-brand-border rounded-xl shadow-lg p-1.5">
+            <a href="gallery.html" class="block px-3 py-2 rounded-lg hover:bg-brand-light">Gallery</a>
+            <a href="career.html" class="block px-3 py-2 rounded-lg hover:bg-brand-light">Career</a>
+            <a href="fun-fact.html" aria-current="page" class="block px-3 py-2 rounded-lg bg-brand-light text-brand-dark font-semibold">Fun Fact</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="https://flakybubbles.portal.gingrapp.com" target="_blank" rel="noopener" class="hidden sm:inline-block border border-brand-sage/60 hover:bg-brand-light text-brand-dark text-sm font-semibold px-4 py-2 rounded-full transition-colors">Login|Book Now</a>
+      <button id="menuBtn" class="lg:hidden w-10 h-10 rounded-lg border border-brand-border bg-white flex items-center justify-center" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobileNav" class="hidden lg:hidden border-t border-brand-border bg-brand-cream px-4 pb-4 pt-2 text-base font-medium max-h-[calc(100vh-4rem)] overflow-y-auto" aria-label="Mobile">
+    <a href="index.html" class="block py-3 border-b border-brand-border/60">Home</a>
+    <a href="about.html" class="block py-3 border-b border-brand-border/60">About Us</a>
+    <button id="memBtn" class="w-full flex items-center justify-between py-3 border-b border-brand-border/60" aria-expanded="false">Plans
+      <svg class="w-4 h-4 transition-transform" id="memIcon" viewBox="0 0 20 20" fill="currentColor"><path d="M5 7l5 6 5-6z"/></svg></button>
+    <div id="memSub" class="hidden pl-4 text-sm text-brand-muted">
+      <a href="membership.html" class="block py-2.5">Membership</a>
+      <a href="packages.html" class="block py-2.5">Packages</a>
+    </div>
+    <a href="shop.html" class="block py-3 border-b border-brand-border/60">Shop</a>
+    <button id="svcBtn" class="w-full flex items-center justify-between py-3 border-b border-brand-border/60" aria-expanded="false">Services
+      <svg class="w-4 h-4 transition-transform" id="svcIcon" viewBox="0 0 20 20" fill="currentColor"><path d="M5 7l5 6 5-6z"/></svg></button>
+    <div id="svcSub" class="hidden pl-4 text-sm text-brand-muted">
+      <a href="service-grooming.html" class="block py-2.5">Pet Grooming</a>
+      <a href="service-daycare.html" class="block py-2.5">Pet DayCare</a>
+      <a href="service-hotel.html" class="block py-2.5">Pet Hotel</a>
+      <a href="service-transport.html" class="block py-2.5">Pet Transport</a>
+    </div>
+    <a href="events.html" class="block py-3 border-b border-brand-border/60">Events</a>
+    <a href="contact.html" class="block py-3 border-b border-brand-border/60">Contact</a>
+    <button id="moreMBtn" class="w-full flex items-center justify-between py-3" aria-expanded="false">More
+      <svg class="w-4 h-4 transition-transform" id="moreMIcon" viewBox="0 0 20 20" fill="currentColor"><path d="M5 7l5 6 5-6z"/></svg></button>
+    <div id="moreMSub" class="hidden pl-4 text-sm text-brand-muted">
+      <a href="gallery.html" class="block py-2.5">Gallery</a>
+      <a href="career.html" class="block py-2.5">Career</a>
+      <a href="fun-fact.html" aria-current="page" class="block py-2.5 text-brand-dark font-semibold">Fun Fact</a>
+    </div>
+    <div class="mt-3 grid grid-cols-1 gap-2">
+      <a href="https://flakybubbles.portal.gingrapp.com" target="_blank" rel="noopener" class="text-center border border-brand-sage/60 text-brand-dark font-semibold py-3 rounded-full">Login</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== FUN FACT / PLAY CLUB CONTENT START ===== -->
+
+
+
+<style>
+#playclub 500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+:root{--green:#245b49;--deep:#173d32;--cream:#faf8f3;--mint:#e8f0e8;--line:#e5e5dd;--muted:#777c75;--pink:#f2d8d7}
+#playclub *{box-sizing:border-box}
+#playclub button{font:inherit;cursor:pointer}
+#playclub .pill{background:var(--green);color:white;border:0;border-radius:40px;padding:13px 24px}
+#playclub .hero{border-radius:0;text-align:center;padding:70px 22px 46px;background:radial-gradient(circle at 15% 10%,#e5efe5,transparent 32%),radial-gradient(circle at 90% 80%,#f9e9e3,transparent 30%)}
+#playclub .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#6b8b78;font-weight:700}
+#playclub .hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,6vw,66px);font-weight:400;line-height:1.15;margin:16px 0}
+#playclub .hero p{max-width:600px;margin:auto;color:#67746b;line-height:1.8}
+#playclub .wrap{max-width:1160px;margin:auto;padding:35px 24px 100px}
+#playclub .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#playclub .card{border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+#playclub .card:hover{transform:translateY(-5px);box-shadow:0 14px 38px #183d3214}
+#playclub .art{height:140px;background:#e8efe8;display:grid;place-items:center;font-size:65px}
+#playclub .card:nth-child(2) .art{background:#f7eae1}
+#playclub .card:nth-child(3) .art{background:#e4eae4}
+#playclub .card:nth-child(4) .art{background:#f5ece3}
+#playclub .card:nth-child(5) .art{background:#e9e5f0}
+#playclub .cardbody{padding:23px;display:flex;flex:1;flex-direction:column}
+#playclub .card h2{font:400 27px/1.2 'Playfair Display',Georgia,serif;margin:12px 0}
+#playclub .card p{font-size:13px;color:#68766d;line-height:1.7;flex:1}
+#playclub .outline{background:transparent;color:var(--green);border:1px solid #c8d5cc;border-radius:30px;padding:12px 19px}
+#playclub .card button{margin-top:20px}
+#playclub .panel{display:none;max-width:800px;margin:5px auto 60px}
+#playclub .panel.active{display:block}
+#playclub .back{border:0;background:transparent;color:var(--green);padding:12px 0 28px}
+#playclub .surface{background:white;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,50px);box-shadow:0 12px 55px #1d4a3810}
+#playclub .surface h2{font:400 clamp(29px,4vw,42px)/1.2 'Playfair Display',Georgia,serif;margin:14px 0 23px}
+#playclub .surface p{color:#67746b;line-height:1.75}
+#playclub .progressinfo{display:flex;justify-content:space-between;color:#7a827a;font-size:12px}
+#playclub .track{height:6px;border-radius:10px;background:#f0eee8;margin:12px 0 32px;overflow:hidden}
+#playclub .fill{height:100%;background:#80aa70;transition:width .35s}
+#playclub .answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#playclub .answer{background:#fff;border:1px solid #e1e4df;border-radius:12px;text-align:left;padding:18px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:.2s}
+#playclub .answer:hover{background:#f0f6ef;border-color:#8daf93}
+#playclub .answer span:last-child{color:var(--green)}
+#playclub .subback{background:none;border:0;margin-top:20px;color:#58675e}
+#playclub .result{text-align:center}
+#playclub .result .emoji{font-size:75px}
+#playclub .result h2{font-size:44px}
+#playclub .recommend{background:#edf3ec;border-radius:15px;padding:20px;margin:24px 0;color:#41614a}
+#playclub .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#playclub .game-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:470px;margin:25px auto}
+#playclub .tile{aspect-ratio:1;border:0;border-radius:13px;background:var(--green);color:white;font-size:35px;transition:transform .2s,background .2s}
+#playclub .tile.open{background:#eaf2e9;transform:rotateY(180deg)}
+#playclub .tile.matched{background:#cbe4d0}
+#playclub .stats{display:flex;justify-content:center;gap:45px;color:#68766d}
+#playclub .stats strong{display:block;color:var(--green);font-size:26px}
+#playclub .huntrow{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}
+#playclub .huntrow .symbol{font-size:30px}
+#playclub .huntrow strong{display:block}
+#playclub .huntrow small{color:#78827a}
+#playclub .huntrow button{margin-left:auto}
+#playclub .wheel{width:min(320px,85vw);aspect-ratio:1;margin:26px auto;position:relative}
+#playclub .wheel svg{width:100%;height:100%;transition:transform 2.5s cubic-bezier(.12,.75,.16,1)}
+#playclub .pointer{position:absolute;top:-15px;left:calc(50% - 14px);z-index:2;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--deep)}
+#playclub .center{text-align:center}
+#playclub .notice{font-size:12px;color:#8a8e87!important;margin-top:25px}
+#playclub .reward{background:#f0f5ec;border-radius:15px;padding:20px;margin:20px 0}
+#playclub .hidden{display:none!important}
+@media(max-width:760px){#playclub .cards{grid-template-columns:1fr 1fr}#playclub .hero{border-radius:0;padding:45px 20px}#playclub .art{height:110px}#playclub .cardbody{padding:17px}#playclub .card h2{font-size:23px}}
+@media(max-width:500px){#playclub .cards{grid-template-columns:1fr}#playclub .answers{grid-template-columns:1fr}#playclub .surface{padding:22px}#playclub .stats{gap:24px}}
+#playclub{background:var(--cream);color:#26372e;font-family:"Plus Jakarta Sans",Arial,sans-serif}#playclub button{font-family:inherit}
+#playclub p{margin-block:1em}
+</style>
+<div id="playclub">
+<section class="hero"><div class="eyebrow">✦ Welcome to the FlakyBubbles Play Club ✦</div><h1>Little paws.<br>Big personalities.</h1><p>Discover your pet's personality, find their perfect spa experience, play a little game, and explore delightful surprises along the way.</p></section>
+<main class="wrap"><div id="cards" class="cards"><article class="card"><div class="art">🦋</div><div class="cardbody"><div class="eyebrow">Discover your pet</div><h2>What's Your Pet's Paw-sonality?</h2><p>Social butterfly or cuddle champion? Answer four fun questions and find out.</p><button class="outline" onclick="openPanel('personality')">Take the quiz →</button></div></article><article class="card"><div class="art">🛁</div><div class="cardbody"><div class="eyebrow">Find your perfect match</div><h2>The Ultimate Spa Match</h2><p>Tell us about your furry friend and discover their ideal pampering experience.</p><button class="outline" onclick="openPanel('spa')">Find their match →</button></div></article><article class="card"><div class="art">🐾</div><div class="cardbody"><div class="eyebrow">Quick game</div><h2>Paws & Pairs Memory Game</h2><p>Flip the cards and match eight adorable pairs in as few moves as you can.</p><button class="outline" onclick="openPanel('memory')">Play now →</button></div></article><article class="card"><div class="art">🔎</div><div class="cardbody"><div class="eyebrow">Hidden surprises</div><h2>The Great Paw Hunt</h2><p>Follow five clues and find the paws hiding around the FlakyBubbles world.</p><button class="outline" onclick="openPanel('hunt')">Start the hunt →</button></div></article><article class="card"><div class="art">🎁</div><div class="cardbody"><div class="eyebrow">Member perks · prototype</div><h2>Wheel of Paw-sibilities</h2><p>Spin for a playful preview of rewards that members could unlock.</p><button class="outline" onclick="openPanel('wheel')">Spin the wheel →</button></div></article></div><section id="personality" class="panel"><button class="back" onclick="home()">← Back to Play Club</button><div class="surface" id="personalityBody"></div></section><section id="spa" class="panel"><button class="back" onclick="home()">← Back to Play Club</button><div class="surface" id="spaBody"></div></section><section id="memory" class="panel"><button class="back" onclick="home()">← Back to Play Club</button><div class="surface center" id="memoryBody"></div></section><section id="hunt" class="panel"><button class="back" onclick="home()">← Back to Play Club</button><div class="surface" id="huntBody"></div></section><section id="wheel" class="panel"><button class="back" onclick="home()">← Back to Play Club</button><div class="surface center" id="wheelBody"></div></section></main>
+</div>
+<script>
+
+const P=[{q:'When your pet meets a new furry friend, they usually...',a:['Run over to say hello','Stay close to their favorite human','Invite them to play immediately','Watch from a comfy distance']},{q:'Their dream afternoon looks like...',a:['Making new furry friends','Snuggling on a cozy blanket','Exploring every corner','Enjoying some peaceful pampering']},{q:'When something new appears, your pet...',a:['Checks who else is interested','Looks to you for reassurance','Dives in nose-first','Investigates on their own terms']},{q:'At the end of a fun day, they are most likely...',a:['Still making friends','Curled up beside someone','Ready for one last adventure','Enjoying a luxurious nap']}];
+const S=[{q:'Who are we pampering today?',a:['A playful pup','A sophisticated senior dog','A fabulous feline','A little bundle of puppy energy']},{q:'How would you describe their coat?',a:['Short, smooth, and sleek','Long, fluffy, and fabulous','Curly or extra textured','A little tangled and needs TLC']},{q:'How does your pet feel about bath time?',a:['Absolutely loves the bubbles','A little nervous, but manageable','Would rather be playing','Needs a patient, gentle approach']},{q:'What is their biggest pampering priority?',a:['A fresh, clean coat','A beautiful trim and tidy-up','Extra comfort and relaxation','Help with tangles and shedding']},{q:'What would make their spa day perfect?',a:['Feeling fresh and smelling lovely','Looking stylish and photo-ready','Lots of gentle reassurance','A complete head-to-paw refresh']}];
+const PR=[['🦋','Social Butterfly','Your pet lights up around friendly faces! Every new friend is another reason to wag, wiggle, and celebrate.','A fun-filled daycare experience with supervised social time.'],['💗','Cuddle Champion','Your pet loves gentle affection, familiar faces, and cozy moments.','A calm, comforting grooming experience with extra reassurance.'],['🐾','Curious Explorer','Every new scent is an adventure. Your little explorer loves excitement and discovery.','Enrichment activities and playful daycare adventures.'],['👑','Royal Diva','Your pet appreciates comfort, attention, and a little luxury.','A personalized spa session for the ultimate pampered experience.']];
+const state={personality:[],spa:[]};function home(){document.getElementById('cards').classList.remove('hidden');document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('playclub').scrollIntoView({behavior:'smooth',block:'start'})}function openPanel(id){document.getElementById('cards').classList.add('hidden');document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));({personality:()=>renderQuiz('personality'),spa:()=>renderQuiz('spa'),memory:renderMemory,hunt:renderHunt,wheel:renderWheel})[id]();document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function renderQuiz(type){let arr=type==='personality'?P:S,answers=state[type],body=document.getElementById(type+'Body'),step=answers.length;if(step<arr.length){let item=arr[step];body.innerHTML=`<div class="eyebrow">${type==='spa'?'The ultimate spa match':'What’s your pet’s paw-sonality?'}</div><div class="progressinfo"><span>Question ${step+1} of ${arr.length}</span><span>${Math.round(step/arr.length*100)}%</span></div><div class="track"><div class="fill" style="width:${step/arr.length*100}%"></div></div><h2>${item.q}</h2><div class="answers">${item.a.map((a,i)=>`<button class="answer" onclick="choose('${type}',${i})">${a}<span>→</span></button>`).join('')}</div>${step?`<button class="subback" onclick="backQuiz('${type}')">← Back</button>`:''}`;return}if(type==='personality'){let counts=[0,0,0,0];answers.forEach(i=>counts[i]++);let winner=counts.indexOf(Math.max(...counts)),r=PR[winner];body.innerHTML=`<div class="result"><div class="emoji">${r[0]}</div><div class="eyebrow">Your pet is a</div><h2>${r[1]}</h2><p>${r[2]}</p><div class="recommend"><strong>A little FlakyBubbles recommendation</strong><br>${r[3]}</div><div class="actions"><button class="pill" onclick="window.open('https://flakybubbles.portal.gingrapp.com','_blank')">Explore services ↗</button><button class="outline" onclick="resetQuiz('${type}')">↻ Take it again</button></div></div>`}else{let name=answers[3]===1?'The Signature Style':answers[3]===2||answers[2]===3?'The Gentle Glow':answers[3]===3?'The Full FlakyBubbles Refresh':'The Fresh & Fluffy';let descriptions={'The Signature Style':'A grooming experience focused on a beautiful, polished finish, with a coat-appropriate trim and tidy-up.','The Gentle Glow':'A comfort-first grooming approach, with extra patience, gentle handling, and breaks as needed.','The Full FlakyBubbles Refresh':'A comprehensive grooming consultation for coat care, tangles, shedding, and a fresh finish.','The Fresh & Fluffy':'A refreshing bath-and-brush experience to help your pet feel clean, comfortable, and cuddly.'};body.innerHTML=`<div class="result"><div class="emoji">🛁</div><div class="eyebrow">Your pet's spa match is</div><h2>${name}</h2><p>${descriptions[name]}</p><div class="recommend">Our team can confirm the best services based on your pet's breed, coat, temperament, and needs.</div><div class="actions"><button class="pill" onclick="window.open('https://flakybubbles.portal.gingrapp.com','_blank')">Explore grooming ↗</button><button class="outline" onclick="resetQuiz('${type}')">↻ Find another match</button></div></div>`}}
+function choose(type,i){state[type].push(i);renderQuiz(type)}function backQuiz(type){state[type].pop();renderQuiz(type)}function resetQuiz(type){state[type]=[];renderQuiz(type)}
+let deck=[],shown=[],matched=[],moves=0,lock=false;const icons=['🐶','🫧','🐾','🎀','🛁','🦴','🐱','💚'];function shuffle(a){return [...a].sort(()=>Math.random()-.5)}function resetMemory(){deck=shuffle([...icons,...icons]);shown=[];matched=[];moves=0;lock=false;renderMemory()}function renderMemory(){if(!deck.length){resetMemory();return}let win=matched.length===16;document.getElementById('memoryBody').innerHTML=`<div class="eyebrow">Quick game</div><h2>Paws & Pairs</h2><p>Find all eight matching pairs in as few moves as you can.</p><div class="stats"><div><strong>${moves}</strong>Moves</div><div><strong>${matched.length/2}/8</strong>Pairs found</div></div><div class="game-grid">${deck.map((v,i)=>`<button aria-label="Memory card ${i+1}" class="tile ${matched.includes(i)?'matched':shown.includes(i)?'open':''}" onclick="flip(${i})">${shown.includes(i)||matched.includes(i)?v:'🐾'}</button>`).join('')}</div>${win?'<div class="reward"><h2>🎉 Paw-some work!</h2>You found every pair. Your memory is officially FlakyBubbles-approved!</div>':''}<button class="outline" onclick="resetMemory()">↻ ${win?'Play again':'Restart game'}</button>`}function flip(i){if(lock||shown.includes(i)||matched.includes(i))return;shown.push(i);renderMemory();if(shown.length===2){moves++;lock=true;let[a,b]=shown;setTimeout(()=>{if(deck[a]===deck[b])matched.push(a,b);shown=[];lock=false;renderMemory()},850)}}
+const spots=[['The Welcome Paw','Where every FlakyBubbles adventure begins.','Home page'],['The Bubbly Paw','Where bubbles meet beautiful transformations.','Grooming page'],['The Playful Paw','Where furry friendships and happy adventures happen.','Daycare page'],['The Sleepy Paw','Where sweet dreams and cozy nights await.','Boarding page'],['The Treasure Paw','Where little luxuries are waiting to be discovered.','Lux Shop']];let collected=[];function togglePaw(i){collected=collected.includes(i)?collected.filter(x=>x!==i):[...collected,i];renderHunt()}function renderHunt(){let complete=collected.length===5;document.getElementById('huntBody').innerHTML=`<div class="eyebrow">Website scavenger hunt</div><h2>The Great Paw Hunt</h2><p>Five little paws have wandered off and hidden themselves around FlakyBubbles. Follow the clues to find them all.</p><div class="progressinfo"><span>Your paw collection</span><span>${collected.length}/5 found</span></div><div class="track"><div class="fill" style="width:${collected.length*20}%"></div></div>${spots.map((s,i)=>`<div class="huntrow"><span class="symbol">${collected.includes(i)?'🐾':'🔒'}</span><div><strong>${s[0]}</strong><small>${s[1]}<br>Developer placement: ${s[2]}</small></div><button class="outline" onclick="togglePaw(${i})">${collected.includes(i)?'Undo':'Find paw'}</button></div>`).join('')}${complete?'<div class="reward center"><h2>🎁 You found them all!</h2><p>You’ve officially joined the FlakyBubbles Paw Patrol. A special surprise could be unlocked here once the promotion is configured.</p></div>':''}<p class="notice">Developer note: this page simulates finding paws. On the live website, each paw must be hidden on its real page and the collection must persist between visits.</p><button class="outline" onclick="collected=[];renderHunt()">Reset hunt</button>`}
+const rewards=['Free Bow','Paw Balm','Pet Treat','Nail Filing','10% Off','VIP Upgrade'];let wheelTurns=0,wheelReward=null,wheelRotation=0;function renderWheel(){let colors=['#245b49','#e9b78c','#f4d7d6','#8eac98','#dfe6c5','#b88c7c'];let slices=rewards.map((r,i)=>{let angle=i*60,rad=(angle-90)*Math.PI/180,x=160+145*Math.cos(rad),y=160+145*Math.sin(rad),rad2=(angle-30)*Math.PI/180,x2=160+145*Math.cos(rad2),y2=160+145*Math.sin(rad2);return `<path d="M160 160 L${x} ${y} A145 145 0 0 1 ${x2} ${y2} Z" fill="${colors[i]}" stroke="#fff" stroke-width="2"/><text x="160" y="72" transform="rotate(${i*60+30} 160 160)" text-anchor="middle" font-size="11" fill="${i===0?'white':'#173d32'}" font-weight="700">${r}</text>`}).join('');document.getElementById('wheelBody').innerHTML=`<div class="eyebrow">Member rewards · concept demo</div><h2>Wheel of Paw-sibilities</h2><p>A little surprise for your favorite furball! Give our concept wheel a spin.</p><div class="wheel"><div class="pointer"></div><svg viewBox="0 0 320 320" id="wheelSvg" style="transform:rotate(${wheelRotation}deg)"><g>${slices}</g><circle cx="160" cy="160" r="29" fill="white"/><text x="160" y="168" text-anchor="middle" font-size="26">🐾</text></svg></div>${wheelReward===null?'':`<div class="reward"><strong>🎉 Paw-some surprise!</strong><h2>${rewards[wheelReward]}</h2><p>Preview only — no prize has been issued.</p></div>`}<button class="pill" id="spinButton" onclick="spin()">✦ ${wheelReward===null?'Spin the wheel':'Spin again'}</button><p class="notice">Prototype only. Real rewards require member sign-in, eligibility checks, prize inventory, redemption rules, and server-side prize selection.</p>`}function spin(){let b=document.getElementById('spinButton');b.disabled=true;b.textContent='Spinning...';let chosen=Math.floor(Math.random()*6);wheelTurns++;wheelRotation=wheelTurns*1800-30-chosen*60;document.getElementById('wheelSvg').style.transform=`rotate(${wheelRotation}deg)`;setTimeout(()=>{wheelReward=chosen;renderWheel()},2650)}
+
+</script>
+
+<!-- ===== FUN FACT / PLAY CLUB CONTENT END ===== -->
+
+<!-- FOOTER -->
+<footer class="bg-brand-dark text-white">
+  <div class="border-b border-white/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-center md:text-left">
+      <div>
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl">Ready for a spa day?</h2>
+        <p class="mt-2 text-white/75 max-w-xl">Book an organic grooming, daycare, hotel stay or ride in a few taps. We'll take care of the rest.</p>
+      </div>
+      <div class="flex flex-wrap justify-center md:justify-end gap-3 shrink-0">
+        <a href="https://flakybubbles.portal.gingrapp.com" target="_blank" rel="noopener" class="bg-white text-brand-dark font-semibold px-6 py-3 rounded-full hover:bg-brand-light transition-colors">Book an Appointment</a>
+        <a href="contact.html" class="border border-white/60 font-semibold px-6 py-3 rounded-full hover:bg-white/10 transition-colors">Contact us</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1.4fr_1fr]">
+    <div class="sm:col-span-2 lg:col-span-1">
+      <div class="floaty inline-block bg-white/95 rounded-2xl shadow-xl px-5 py-3">
+        <img src="logo.png" alt="FlakyBubbles - Organic Pet Spa" class="w-36 sm:w-44 h-auto object-contain">
+      </div>
+      <p class="mt-5 text-sm leading-relaxed text-white/75 max-w-sm">An organic pet spa for grooming, daycare, boarding and door-to-door transport. Gentle, clean blends and calm, caring hands for every pet we welcome.</p>
+      <div class="mt-6 flex gap-3">
+        <a href="https://www.facebook.com/flakybubbles/" aria-label="Facebook" class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-brand-dark hover:-translate-y-1 transition duration-300"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.instagram.com/flaky.bubbles" aria-label="Instagram" class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-brand-dark hover:-translate-y-1 transition duration-300"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
+        <a href="https://www.linkedin.com/company/flakybubbles/" aria-label="LinkedIn" class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-brand-dark hover:-translate-y-1 transition duration-300"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+      <form class="mt-6 w-full max-w-sm flex gap-2" onsubmit="event.preventDefault()">
+        <label for="fEmail" class="sr-only">Email</label>
+        <input id="fEmail" type="email" required placeholder="Enter your email" class="flex-1 min-w-0 rounded-full bg-white/10 border border-white/25 placeholder-white/60 px-4 py-2.5 text-sm focus:outline-none focus:border-white">
+        <button type="submit" class="rounded-full bg-white text-brand-dark font-semibold text-sm px-5 py-2.5 hover:bg-brand-light transition-colors">Subscribe</button>
+      </form>
+    </div>
+
+    <!-- QUICK LINKS WITH ICONS -->
+    <nav aria-label="Quick links">
+      <h3 class="fhead">Quick Links</h3>
+      <ul class="space-y-3 text-sm">
+        <li><a href="index.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</a></li>
+        <li><a href="about.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>About Us</a></li>
+        <li><a href="index.html#services" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>Services</a></li>
+        <li><a href="membership.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM7 8V5h10v3M3 12h18"/></svg>Membership</a></li>
+        <li><a href="packages.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5zM3 8v9l9 5 9-5V8M12 13v9"/></svg>Packages</a></li>
+        <li><a href="shop.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 4h2l2.5 12h11L21 8H6M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>Shop</a></li>
+        <li><a href="events.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg>Events</a></li>
+        <li><a href="gallery.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Gallery</a></li>
+        <li><a href="career.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg>Career</a></li>
+        <li><a href="fun-fact.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8 14a7 7 0 1 1 8 0c-.8.6-1 1.2-1 2h-6c0-.8-.2-1.4-1-2z"/></svg>Fun Fact</a></li>
+        <li><a href="contact.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- SERVICES WITH ICONS -->
+    <nav aria-label="Services">
+      <h3 class="fhead">Services</h3>
+      <ul class="space-y-3 text-sm">
+        <li><a href="service-grooming.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3c-2 3-5 4-5 8a5 5 0 0 0 10 0c0-4-3-5-5-8zM5 19c2 2 4 2 7 2s5 0 7-2"/></svg>Pet Grooming</a></li>
+        <li><a href="service-daycare.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="12" cy="4" r="2"/><path d="M5 17c0-3 3-6 7-6s7 3 7 6-3 4-7 4-7-1-7-4z"/></svg>Pet DayCare</a></li>
+        <li><a href="service-hotel.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 21V5l9-3 9 3v16M3 10h18M8 21v-6h8v6M12 6v1"/></svg>Pet Hotel</a></li>
+        <li><a href="service-transport.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7h12v11H3zM15 11h4l3 4v3h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>Pet Transport</a></li>
+        <li><a href="packages.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5zM3 8v9l9 5 9-5V8M12 13v9"/></svg>Spa Packages</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h3 class="fhead">Contact &amp; Information</h3>
+      <ul class="space-y-4 text-sm text-white/80">
+        <li class="flex gap-3"><span class="mt-0.5 text-[#C8A265] shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><a href="tel:+16823518650" class="flink">+1 (682) 351 8650</a></li>
+        <li class="flex gap-3"><span class="mt-0.5 text-[#C8A265] shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><a href="mailto:info@flakybubbles.com" class="flink break-all">info@flakybubbles.com</a></li>
+        <li class="flex gap-3"><span class="mt-0.5 text-[#C8A265] shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span>FlakyBubbles Organic Pet Spa<br>Suite 401, White Oak Plaza, 2840 Hardy Venus, TX 76084</span></li>
+        <li class="flex gap-3"><span class="mt-0.5 text-[#C8A265] shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span>Mon to Sun: 7am to 7:30pm</span></li>
+      </ul>
+
+      <!-- APP STORE BADGES (with icons) -->
+      <div class="mt-6 flex flex-col items-start gap-3">
+        <a href="index.html#app" class="store-badge" aria-label="Get it on Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#00C3FF" d="M3.6 2.2 13 12l-9.4 9.8c-.3-.3-.5-.8-.5-1.4V3.6c0-.6.2-1.1.5-1.4z"/>
+            <path fill="#00F076" d="M3.6 2.2c.4-.3 1-.3 1.6 0l11.1 6.5L13 12 3.6 2.2z"/>
+            <path fill="#FF3A44" d="M3.6 21.8 13 12l3.3 3.3-11.1 6.5c-.6.3-1.2.3-1.6 0z"/>
+            <path fill="#FFD500" d="m16.3 8.7 3.9 2.3c1 .6 1 1.4 0 2l-3.9 2.3L13 12l3.3-3.3z"/>
+          </svg>
+          <span><small>GET IT ON</small><b>Google Play</b></span>
+        </a>
+        <a href="index.html#app" class="store-badge" aria-label="Get it on">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+          </svg>
+          <span><small>Download on the</small><b>App Store</b></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- LEGAL WITH ICONS -->
+    <nav aria-label="Legal">
+      <h3 class="fhead">Legal</h3>
+      <ul class="space-y-3 text-sm">
+        <li><a href="privacy.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>Privacy Policy</a></li>
+        <li><a href="terms.html" class="flink"><svg class="flink-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Terms &amp; Conditions</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="border-t border-white/15 bg-black/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/65 text-center sm:text-left">
+      <p>© 2026 FlakyBubbles. All rights reserved.</p>
+      <p class="hidden md:block">Organic Pet Spa · Grooming · Daycare · Hotel · Transport</p>
+      <div class="flex items-center gap-5">
+        <a href="privacy.html" class="flink">Privacy</a>
+        <a href="terms.html" class="flink">Terms</a>
+        <a href="#top" class="flink">Back to top ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp chat bubble -->
+<div id="waWidget" class="fixed bottom-4 right-4 z-40 flex flex-col items-end">
+  <div id="waPanel" class="hidden mb-3 w-[86vw] max-w-[300px] sm:w-80 bg-white rounded-2xl shadow-2xl border border-brand-border overflow-hidden origin-bottom-right">
+    <div class="bg-[#25D366] text-white px-4 py-3 flex items-center gap-3">
+      <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 004.84 1.24h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.83 14.26c-.24.68-1.4 1.3-1.93 1.38-.52.08-1.05.15-1.78-.11-.41-.14-.94-.32-1.62-.62-2.86-1.24-4.72-4.12-4.86-4.31-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.08.99-2.36.26-.28.57-.35.76-.35h.55c.18 0 .42-.03.65.5.24.53.8 1.83.87 1.96.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.28.34-.4.46-.13.13-.27.27-.11.53.15.26.68 1.12 1.47 1.81 1.01.9 1.86 1.18 2.12 1.31.26.13.42.11.57-.07.15-.18.65-.75.83-1.01.18-.26.35-.21.58-.13.24.09 1.5.71 1.76.84.26.13.43.19.5.31.06.11.06.66-.18 1.34z"/></svg>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold text-sm leading-tight">FlakyBubbles</p>
+        <p class="text-[11px] text-white/85 leading-tight">Usually replies within minutes</p>
+      </div>
+      <button id="waClose" class="text-white/85 hover:text-white text-xl leading-none px-1" aria-label="Close chat">×</button>
+    </div>
+    <div class="px-4 pt-4">
+      <div class="bg-brand-light rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm text-brand-ink max-w-[92%]">Hi! 👋 Welcome to FlakyBubbles — Organic Pet Spa. How can we help your pet today?</div>
+    </div>
+    <div class="p-4 flex flex-col gap-2 text-sm">
+      <button class="wa-q text-left bg-white hover:bg-brand-light border border-brand-border rounded-xl px-3.5 py-2.5 transition-colors" data-msg="Hi, I'd like to know about your pet DayCare and play area.">🏡 Pet DayCare &amp; Play Area</button>
+      <button class="wa-q text-left bg-white hover:bg-brand-light border border-brand-border rounded-xl px-3.5 py-2.5 transition-colors" data-msg="Hi, I'd like to book a grooming appointment.">🐾 Book a grooming appointment</button>
+      <button class="wa-q text-left bg-white hover:bg-brand-light border border-brand-border rounded-xl px-3.5 py-2.5 transition-colors" data-msg="Hi, what are your prices and packages?">💲 Pricing &amp; packages</button>
+      <button class="wa-q text-left bg-white hover:bg-brand-light border border-brand-border rounded-xl px-3.5 py-2.5 transition-colors" data-msg="Hi, where are you located and what are your timings?">📍 Location &amp; timings</button>
+      <a id="waDirect" href="#" target="_blank" rel="noopener" class="mt-1 text-center bg-[#25D366] hover:bg-[#1fb959] text-white font-semibold py-2.5 rounded-xl transition-colors">Chat on WhatsApp</a>
+    </div>
+  </div>
+  <button id="waToggle" aria-label="Chat with us on WhatsApp" aria-expanded="false" class="floaty w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1fb959] border-2 border-white shadow-xl flex items-center justify-center transition-colors">
+    <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 004.84 1.24h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.83 14.26c-.24.68-1.4 1.3-1.93 1.38-.52.08-1.05.15-1.78-.11-.41-.14-.94-.32-1.62-.62-2.86-1.24-4.72-4.12-4.86-4.31-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.08.99-2.36.26-.28.57-.35.76-.35h.55c.18 0 .42-.03.65.5.24.53.8 1.83.87 1.96.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.28.34-.4.46-.13.13-.27.27-.11.53.15.26.68 1.12 1.47 1.81 1.01.9 1.86 1.18 2.12 1.31.26.13.42.11.57-.07.15-.18.65-.75.83-1.01.18-.26.35-.21.58-.13.24.09 1.5.71 1.76.84.26.13.43.19.5.31.06.11.06.66-.18 1.34z"/></svg>
+  </button>
+</div>
+
+
+<script>
+const $=s=>document.querySelector(s);
+
+// Mobile menu
+const menuBtn=$('#menuBtn'),mNav=$('#mobileNav');
+menuBtn.onclick=()=>{const o=mNav.classList.toggle('hidden');menuBtn.setAttribute('aria-expanded',!o)};
+mNav.querySelectorAll('a').forEach(a=>a.onclick=()=>{mNav.classList.add('hidden');menuBtn.setAttribute('aria-expanded',false)});
+const acc=(btn,sub,icon)=>$(btn).onclick=e=>{const h=$(sub).classList.toggle('hidden');$(icon).style.transform=h?'':'rotate(180deg)';e.currentTarget.setAttribute('aria-expanded',!h)};
+acc('#memBtn','#memSub','#memIcon');acc('#svcBtn','#svcSub','#svcIcon');acc('#moreMBtn','#moreMSub','#moreMIcon');
+
+// Desktop "More" dropdown
+(()=>{
+const btn=$('#moreBtn'),menu=$('#moreMenu'),wrap=$('#moreWrap');
+const setOpen=o=>{menu.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)};
+btn.addEventListener('click',e=>{e.stopPropagation();setOpen(!menu.classList.contains('open'))});
+document.addEventListener('click',e=>{if(!wrap.contains(e.target))setOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){setOpen(false);btn.focus()}});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+})();
+
+// WhatsApp chat widget
+(()=>{
+const WA_NUMBER='16823518650';
+const toggle=$('#waToggle'),panel=$('#waPanel'),close=$('#waClose'),direct=$('#waDirect');
+const link=msg=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+direct.href=link("Hi! I'd like to know more about FlakyBubbles.");
+const open=()=>{panel.classList.remove('hidden');toggle.setAttribute('aria-expanded','true')};
+const shut=()=>{panel.classList.add('hidden');toggle.setAttribute('aria-expanded','false')};
+toggle.onclick=()=>panel.classList.contains('hidden')?open():shut();
+close.onclick=shut;
+document.querySelectorAll('.wa-q').forEach(b=>b.onclick=()=>window.open(link(b.dataset.msg),'_blank'));
+document.addEventListener('click',e=>{if(!panel.classList.contains('hidden')&&!$('#waWidget').contains(e.target))shut()});
+})();
+
+</script>
 </body>
 </html>

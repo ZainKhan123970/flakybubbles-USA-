@@ -14,7 +14,7 @@ aur jahan Fun Fact link nahi milta wahan batata hai taake aap haath se add kar s
 import re, sys, pathlib
 
 folder = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
-more = re.compile(r'(?m)^([ \t]*)(<a href="fun-fact\.html"([^>]*)>Fun Fact</a>)')
+more = re.compile(r'(?m)^([ \t]*)(<a href="fun-facts?\.html"([^>]*)>\s*Fun Facts?\s*</a>)')
 foot = re.compile(r'(?m)^([ \t]*)(<li><a href="career\.html" class="flink">Career</a></li>)')
 
 for p in sorted(folder.glob('*.html')):

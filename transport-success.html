@@ -3,27 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Booking Confirmed | Flaky Bubbles</title>
+<title>Booking Received | Flaky Bubbles</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <script>
-tailwind.config={theme:{extend:{colors:{brand:{cream:'#FAF7F2',sage:'#5F856F',dark:'#456553',light:'#EBF3EE',border:'#D3E2D8',ink:'#212B26',muted:'#627068'}},fontFamily:{serif:['"Playfair Display"','serif'],sans:['"Plus Jakarta Sans"','sans-serif']}}}}
+tailwind.config={theme:{extend:{colors:{brand:{peach:'#FDEED9',gold:'#735c00',amber:'#FFC861',cream:'#FAF7F2',warm:'#F5F0E8',sage:'#5F856F',dark:'#456553',light:'#EBF3EE',border:'#D3E2D8',ink:'#212B26',muted:'#627068'}},fontFamily:{serif:['"Playfair Display"','serif'],sans:['"Plus Jakarta Sans"','sans-serif']}}}}
 </script>
+<style>
+a:focus-visible,button:focus-visible{outline:2px solid #5F856F;outline-offset:2px}
+</style>
 </head>
 <body class="bg-brand-cream text-brand-ink font-sans antialiased">
 <header class="border-b border-brand-border">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center">
-    <a href="index.html"><img src="logo.png" alt="Flaky Bubbles - Organic Pet Spa" class="h-11 sm:h-12 w-auto object-contain"></a>
+    <a href="index.html"><img src="logo.png" alt="Flaky Bubbles - Organic Pet Spa" class="h-11 sm:h-12 w-auto object-contain" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'font-serif font-bold text-xl',textContent:'Flaky Bubbles'}))"></a>
   </div>
 </header>
-<main class="max-w-xl mx-auto px-4 sm:px-6 py-16 text-center">
-  <div class="w-16 h-16 rounded-full bg-brand-light text-brand-sage flex items-center justify-center mx-auto mb-6">
-    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+
+<main class="max-w-xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="text-center">
+    <div class="w-16 h-16 rounded-full bg-brand-light text-brand-sage flex items-center justify-center mx-auto mb-6">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h1 class="font-serif font-semibold text-3xl sm:text-4xl mb-3">Booking request received</h1>
+    <p id="refLine" class="hidden text-sm text-brand-muted mb-4">Booking reference <span id="refVal" class="inline-block ml-1 rounded-full bg-white border border-brand-border px-3 py-1 font-bold text-brand-dark tracking-wide"></span></p>
+    <p class="text-brand-muted mb-8">Thank you. Your ride is confirmed once we check your payment and reply on WhatsApp. If WhatsApp did not open, tap the button below.</p>
   </div>
-  <h1 class="font-serif font-semibold text-3xl sm:text-4xl mb-4">Your ride is booked!</h1>
-  <p class="text-brand-muted mb-3">Thank you. Your payment was received and a confirmation email is on its way. Please check your spam folder if you don't see it within a few minutes.</p>
-  <p class="text-brand-muted mb-8">Our team will reach out if anything needs adjusting. Questions? Call <a class="font-semibold text-brand-dark" href="tel:+16823518650">+1 (682) 351 8650</a>.</p>
-  <a href="index.html" class="inline-block bg-brand-sage hover:bg-brand-dark text-white font-semibold px-7 py-3.5 rounded-full transition-colors">Back to home</a>
+
+  <div id="summaryCard" class="hidden rounded-2xl bg-white border border-brand-border p-5 text-sm space-y-2 mb-6"></div>
+
+  <ol class="rounded-2xl bg-brand-warm border border-brand-border p-5 text-sm space-y-3 mb-8">
+    <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-brand-sage text-white text-xs font-bold flex items-center justify-center">1</span><span><b>Send your details and payment screenshot</b> on WhatsApp.</span></li>
+    <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-brand-sage text-white text-xs font-bold flex items-center justify-center">2</span><span>We check the payment in our account.</span></li>
+    <li class="flex gap-3"><span class="w-6 h-6 shrink-0 rounded-full bg-brand-sage text-white text-xs font-bold flex items-center justify-center">3</span><span>We confirm the final price, pick-up time and your driver by message.</span></li>
+  </ol>
+
+  <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+    <a id="waBtn" href="#" target="_blank" rel="noopener" class="w-full sm:w-auto text-center bg-brand-sage hover:bg-brand-dark text-white font-semibold px-7 py-3.5 rounded-full transition-colors">Send on WhatsApp</a>
+    <a href="index.html" class="w-full sm:w-auto text-center border border-brand-sage/60 hover:bg-brand-light text-brand-dark font-semibold px-7 py-3.5 rounded-full transition-colors">Back to home</a>
+  </div>
+  <p class="text-center text-sm text-brand-muted mt-8">Questions? Call <a id="phoneLink" class="font-semibold text-brand-dark" href="tel:+16823518650">+1 (682) 351 8650</a>.</p>
 </main>
+
+<script src="transport-config.js"></script>
+<script>
+(function () {
+  const C = window.FB_CONFIG;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let b = null;
+  try { b = JSON.parse(sessionStorage.getItem('fbBooking') || 'null'); } catch (e) {}
+
+  const phone = document.getElementById('phoneLink');
+  phone.href = 'tel:' + C.PHONE_LINK; phone.textContent = C.PHONE_DISPLAY;
+  document.getElementById('waBtn').href = FB.waLink(b);
+
+  if (!b) return;
+  document.getElementById('refVal').textContent = b.ref;
+  document.getElementById('refLine').classList.remove('hidden');
+
+  const row = (k, v) => v ? `<div class="flex gap-3"><span class="text-brand-muted w-28 shrink-0">${esc(k)}</span><span class="font-semibold break-words min-w-0">${esc(v)}</span></div>` : '';
+  document.getElementById('summaryCard').innerHTML =
+    row('From', b.pickup) + row('To', b.dropoff) +
+    row('Pick-up', b.date + ' at ' + FB.t12(b.time)) +
+    (b.tripType === 'round' ? row('Return', b.returnDate + ' at ' + FB.t12(b.returnTime)) : '') +
+    row('Pet', b.petName + ' (' + b.petType + ', ' + b.weight + ' lbs)') +
+    (b.quote ? row('Amount paid', FB.money(b.quote.total)) : '');
+  document.getElementById('summaryCard').classList.remove('hidden');
+})();
+</script>
 </body>
 </html>

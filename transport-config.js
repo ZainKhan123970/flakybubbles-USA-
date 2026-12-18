@@ -7,7 +7,7 @@ window.FB_CONFIG = {
   // 1. Google Maps (client ke Google Cloud account se).
   //    APIs to enable: "Places API (New)" and "Routes API".
   //    Key ko website domain par restrict karna zaroori hai.
-  GOOGLE_MAPS_KEY: 'YOUR_GOOGLE_MAPS_API_KEY',
+  GOOGLE_MAPS_KEY: 'AIzaSyAHpfP57TjWQykX9yqHTfyFsxHGZlcTUGE',
   COUNTRY: 'us',                       // address search sirf is country mein
 
   // 2. WhatsApp number: country code ke saath, + ya spaces ke baghair

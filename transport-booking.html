@@ -157,9 +157,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         </div>
         <ol class="mt-5 text-sm space-y-1.5 list-decimal pl-5 text-brand-muted">
           <li>Pay the amount above and add the payment note.</li>
-          <li>Keep a screenshot of the payment.</li>
-          <li>Tap <b class="text-brand-ink">I've paid</b>. WhatsApp opens with your booking details. Attach the screenshot and press Send.</li>
+          <li>Upload a screenshot of the payment below.</li>
+          <li>Tap <b class="text-brand-ink">I've paid</b>. We receive your booking and screenshot by email, and WhatsApp opens with your details. Press Send there too.</li>
         </ol>
+        <div class="mt-4">
+          <label for="shot" class="block text-sm font-semibold text-brand-ink">Payment screenshot <span class="text-red-600">*</span></label>
+          <input id="shot" type="file" accept="image/*" class="mt-1.5 block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-brand-sage file:px-4 file:py-2 file:text-white file:font-semibold">
+          <p class="text-xs text-brand-muted mt-1">JPG or PNG, up to 5 MB.</p>
+        </div>
       </div>
 
       <label class="flex items-start gap-2.5 text-sm">
@@ -402,11 +407,13 @@ function showPayment() {
 function sendEmail(b) {
   if (!C.FORMSPREE_URL || C.FORMSPREE_URL.indexOf('YOUR_') !== -1) return;
   try {
-    fetch(C.FORMSPREE_URL, {
-      method: 'POST', keepalive: true,
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ _subject: 'New pet transport booking ' + b.ref, email: b.email, name: b.ownerName, phone: b.phone, message: FB.bookingText(b) })
-    }).catch(() => {});
+    const fd = new FormData();
+    fd.append('_subject', 'PAID: pet transport booking ' + b.ref + ' - ' + FB.money(b.quote.total));
+    fd.append('email', b.email); fd.append('name', b.ownerName); fd.append('phone', b.phone);
+    fd.append('message', FB.bookingText(b));
+    const f = $('shot').files[0];
+    if (f) fd.append('payment_screenshot', f, f.name);
+    fetch(C.FORMSPREE_URL, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } }).catch(() => {});
   } catch (e) {}
 }
 
@@ -415,13 +422,16 @@ $('payBtn').onclick = () => {
   if (!quoteOk) return;
   if (!$('agreed').checked) { showErr('Please accept the terms to continue.'); return; }
   if (val('website')) return;                         // honeypot: bots only
+  const shot = $('shot').files[0];
+  if (!shot) { showErr('Please upload your payment screenshot.'); return; }
+  if (shot.size > 5 * 1024 * 1024) { showErr('Screenshot is over 5 MB. Please upload a smaller image.'); return; }
   const b = Object.assign(payload(), { ref, miles, quote });
   delete b.website; delete b.agreed;
   try { sessionStorage.setItem('fbBooking', JSON.stringify(b)); } catch (e) {}
   sendEmail(b);
-  const btn = $('payBtn'); btn.disabled = true; btn.textContent = 'Opening WhatsApp…';
+  const btn = $('payBtn'); btn.disabled = true; btn.textContent = 'Sending your booking…';
   try { window.open(FB.waLink(b), '_blank', 'noopener'); } catch (e) {}
-  setTimeout(() => { location.href = 'transport-success.html'; }, 500);
+  setTimeout(() => { location.href = 'transport-success.html'; }, 1500);
 };
 </script>
 </body>

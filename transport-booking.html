@@ -31,6 +31,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .sugg li:hover{background:#EBF3EE}
 .qr-box{width:11rem;height:11rem;background:#fff;border:1px solid #D3E2D8;border-radius:1rem;padding:.6rem;display:flex;align-items:center;justify-content:center;position:relative}
 .qr-box img,.qr-box svg{width:100%;height:100%;object-fit:contain;display:block}
+.copy{flex-shrink:0;font-size:.75rem;font-weight:700;color:#456553;background:#EBF3EE;border:1px solid #D3E2D8;border-radius:9999px;padding:.25rem .75rem;cursor:pointer}
+.copy:hover{background:#D3E2D8}
 .qr-tag{position:absolute;left:50%;bottom:-.7rem;transform:translateX(-50%);background:#FDEED9;border:1px solid #FFC861;color:#735c00;font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .55rem;border-radius:9999px;white-space:nowrap}
 </style>
 </head>
@@ -139,27 +141,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <p class="text-brand-muted">Calculating your price&hellip;</p>
       </div>
 
-      <!-- Payment (QR) -->
+      <!-- Payment (bank transfer) -->
       <div id="payBox" class="hidden rounded-2xl border border-brand-border bg-brand-light/50 p-4 sm:p-5">
         <h3 class="font-serif font-semibold text-xl">Pay for your ride</h3>
-        <p class="text-sm text-brand-muted mt-1">Scan the QR code in your banking app and pay the total below. If the final price changes, we adjust or refund the difference.</p>
-        <div class="mt-6 flex flex-col sm:flex-row items-center gap-8">
-          <div class="qr-box shrink-0" id="qrBox">
-            <img id="qrImg" alt="Payment QR code">
-            <span id="qrTag" class="qr-tag hidden">Dummy QR</span>
-          </div>
-          <dl class="text-sm space-y-2 w-full min-w-0">
-            <div class="flex gap-3"><dt class="text-brand-muted w-28 shrink-0">Pay exactly</dt><dd class="font-bold text-lg text-brand-dark" id="advAmt"></dd></div>
-            <div class="flex gap-3"><dt class="text-brand-muted w-28 shrink-0">Account title</dt><dd class="font-semibold break-words" id="acctTitle"></dd></div>
-            <div class="flex gap-3"><dt class="text-brand-muted w-28 shrink-0">Method</dt><dd class="font-semibold break-words" id="payMethod"></dd></div>
-            <div class="flex gap-3"><dt class="text-brand-muted w-28 shrink-0">Payment note</dt><dd class="font-semibold break-words" id="refNo"></dd></div>
+        <p class="text-sm text-brand-muted mt-1">Send the total below by bank transfer. If the final price changes, we adjust or refund the difference.</p>
+        <div class="mt-5 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+          <div class="qr-box shrink-0 hidden" id="qrBox"><img id="qrImg" alt="Payment QR code"></div>
+          <dl class="text-sm w-full min-w-0 divide-y divide-brand-border rounded-xl bg-white border border-brand-border">
+            <div class="flex items-center gap-3 px-4 py-2.5"><dt class="text-brand-muted w-32 shrink-0">Pay exactly</dt><dd class="font-bold text-lg text-brand-dark flex-1" id="advAmt"></dd></div>
+            <div class="flex items-center gap-3 px-4 py-2.5"><dt class="text-brand-muted w-32 shrink-0">Account name</dt><dd class="font-semibold break-words min-w-0 flex-1" id="acctTitle"></dd><button type="button" class="copy" data-copy="acctTitle">Copy</button></div>
+            <div class="flex items-center gap-3 px-4 py-2.5"><dt class="text-brand-muted w-32 shrink-0">Account number</dt><dd class="font-semibold tabular-nums break-all min-w-0 flex-1" id="acctNo"></dd><button type="button" class="copy" data-copy="acctNo">Copy</button></div>
+            <div class="flex items-center gap-3 px-4 py-2.5"><dt class="text-brand-muted w-32 shrink-0">Routing number</dt><dd class="font-semibold tabular-nums min-w-0 flex-1" id="routeNo"></dd><button type="button" class="copy" data-copy="routeNo">Copy</button></div>
+            <div id="bankRow" class="hidden flex items-center gap-3 px-4 py-2.5"><dt class="text-brand-muted w-32 shrink-0">Bank</dt><dd class="font-semibold break-words min-w-0 flex-1" id="bankName"></dd></div>
+            <div class="flex items-center gap-3 px-4 py-2.5"><dt class="text-brand-muted w-32 shrink-0">Method</dt><dd class="font-semibold break-words min-w-0 flex-1" id="payMethod"></dd></div>
+            <div class="flex items-center gap-3 px-4 py-2.5 bg-brand-peach/50"><dt class="text-brand-muted w-32 shrink-0">Reference / memo</dt><dd class="font-bold tabular-nums min-w-0 flex-1" id="refNo"></dd><button type="button" class="copy" data-copy="refNo">Copy</button></div>
           </dl>
         </div>
         <ol class="mt-5 text-sm space-y-1.5 list-decimal pl-5 text-brand-muted">
-          <li>Pay the amount above and add the payment note.</li>
+          <li>Send the exact amount to the account above. Put the reference in the memo or note.</li>
           <li>Upload a screenshot of the payment below.</li>
           <li>Tap <b class="text-brand-ink">I've paid</b>. We receive your booking and screenshot by email, and WhatsApp opens with your details. Press Send there too.</li>
         </ol>
+        <p class="mt-2 text-xs text-brand-muted">Bank transfers can take a little time to show in our account. We confirm on WhatsApp once the payment arrives.</p>
         <div class="mt-4">
           <label for="shot" class="block text-sm font-semibold text-brand-ink">Payment screenshot <span class="text-red-600">*</span></label>
           <input id="shot" type="file" accept="image/*" class="mt-1.5 block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-brand-sage file:px-4 file:py-2 file:text-white file:font-semibold">
@@ -288,6 +291,11 @@ async function getMiles(a, b) {
     body: JSON.stringify({ origin: { address: a }, destination: { address: b }, travelMode: 'DRIVE', units: 'IMPERIAL' })
   });
   const j = await r.json().catch(() => ({}));
+  if (!r.ok && j.error) {
+    console.error('Routes API error', r.status, j.error);
+    const m = String(j.error.message || '');
+    if (r.status === 403 || r.status === 401 || /not been used|disabled|referer|referrer|API key|billing/i.test(m)) throw new Error('Price check is temporarily unavailable. Please call or WhatsApp us for a quote. [' + r.status + ': ' + m.slice(0, 160) + ']');
+  }
   if (!r.ok || !j.routes || !j.routes[0] || !j.routes[0].distanceMeters) throw new Error('We could not find a driving route between those addresses. Please check them and try again.');
   return { miles: j.routes[0].distanceMeters / 1609.344, demo: false };
 }
@@ -382,26 +390,31 @@ async function loadQuote() {
   }
 }
 
-/* ---------- Payment QR ---------- */
-function dummyQrSvg() {
-  // Clearly fake QR look-alike, only used when the real QR image is missing.
-  let seed = 7, cells = '';
-  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
-  const N = 25, inFinder = (x, y) => (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!inFinder(x, y) && rnd() > 0.52) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
-  const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
-  return `<svg viewBox="0 0 ${N} ${N}" xmlns="http://www.w3.org/2000/svg" fill="#212B26" shape-rendering="crispEdges" role="img" aria-label="Dummy QR code">${cells}${finder(0,0)}${finder(N-7,0)}${finder(0,N-7)}</svg>`;
-}
+/* ---------- Payment (bank transfer) ---------- */
 function showPayment() {
+  const B = C.BANK || {};
   $('advAmt').textContent = money(quote.total);
   $('acctTitle').textContent = C.ACCOUNT_TITLE;
+  $('acctNo').textContent = B.accountNumber || '';
+  $('routeNo').textContent = B.routingNumber || '';
   $('payMethod').textContent = C.PAYMENT_METHOD;
   $('refNo').textContent = ref;
-  const img = $('qrImg');
-  img.onerror = () => { img.onerror = null; img.replaceWith(Object.assign(document.createElement('div'), { id: 'qrImg', innerHTML: dummyQrSvg(), style: 'width:100%;height:100%' })); $('qrTag').classList.remove('hidden'); };
-  if (img.getAttribute('src') !== C.QR_IMAGE) img.src = C.QR_IMAGE;
+  if (B.bankName) { $('bankName').textContent = B.bankName; $('bankRow').classList.remove('hidden'); }
+  if (C.QR_IMAGE) {                                   // QR is optional
+    const img = $('qrImg');
+    img.onerror = () => $('qrBox').classList.add('hidden');
+    img.onload = () => $('qrBox').classList.remove('hidden');
+    if (img.getAttribute('src') !== C.QR_IMAGE) img.src = C.QR_IMAGE;
+  }
   $('payBox').classList.remove('hidden');
 }
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.copy'); if (!btn) return;
+  const text = $(btn.dataset.copy).textContent.trim();
+  const done = () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1500); };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents($(btn.dataset.copy)); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); done(); } catch (x) {} };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+});
 
 /* ---------- Submit: email backup + WhatsApp + success page ---------- */
 function sendEmail(b) {

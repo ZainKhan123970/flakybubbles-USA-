@@ -16,10 +16,15 @@ window.FB_CONFIG = {
   // 3. Email notification (Formspree). formspree.io par form banao, ID yahan lagao
   FORMSPREE_URL: 'https://formspree.io/f/YOUR_FORM_ID',
 
-  // 4. Payment
-  QR_IMAGE: 'payment-qr.png',          // client ka real QR is naam se folder mein rakho
-  ACCOUNT_TITLE: 'Flaky Bubbles (dummy)',
-  PAYMENT_METHOD: 'Bank app / Zelle / Cash App (client batayega)',   // full payment pehle li jaati hai
+  // 4. Payment (bank transfer). Customer poori payment karta hai, screenshot upload karta hai.
+  PAYMENT_METHOD: 'Bank transfer (ACH)',
+  ACCOUNT_TITLE: 'flakybubbles',
+  BANK: {
+    accountNumber: '679865629',
+    routingNumber: '111000614',
+    bankName: ''                       // optional, khali chhodo to nahi dikhega
+  },
+  QR_IMAGE: '',                        // optional: real QR ho to 'payment-qr.png' likho aur file folder mein rakho
 
   // 5. Contact (success page par dikhta hai)
   PHONE_DISPLAY: '+1 (682) 351 8650',
@@ -70,6 +75,7 @@ window.FB = (function () {
       L.push('Distance: about ' + b.miles + ' miles one way');
       L.push('Amount paid: ' + money(b.quote.total));
     }
+    L.push('Payment: bank transfer to ' + C.ACCOUNT_TITLE + ' (use ref ' + b.ref + ')');
     L.push('');
     L.push('Payment screenshot is attached.');
     return L.join('\n');

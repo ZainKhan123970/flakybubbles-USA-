@@ -244,40 +244,76 @@ function payload() {
   };
 }
 
-/* ---------- Google Places (New) address suggestions ---------- */
+/* ---------- Address suggestions: recent addresses + nearby matches ---------- */
+const NEAR = { lat: 32.43, lng: -97.10 };           // Venus, TX: closer places are listed first
+const RECENT_KEY = 'fbRecentAddresses';
+function getRecent() { try { const a = JSON.parse(localStorage.getItem(RECENT_KEY)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function saveRecent(...addresses) {
+  let list = getRecent();
+  addresses.filter(Boolean).reverse().forEach(a => { list = [a].concat(list.filter(x => x.toLowerCase() !== a.toLowerCase())); });
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 5))); } catch (e) {}
+}
 function newToken() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now(); }
+
+async function googleSuggest(q, token) {
+  const r = await fetch('https://places.googleapis.com/v1/places:autocomplete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': C.GOOGLE_MAPS_KEY },
+    body: JSON.stringify({ input: q, sessionToken: token, includedRegionCodes: [C.COUNTRY],
+      locationBias: { circle: { center: { latitude: NEAR.lat, longitude: NEAR.lng }, radius: 50000 } } })
+  });
+  const j = await r.json();
+  if (!r.ok) { console.error('Places API error', r.status, j.error); throw new Error('places'); }
+  return (j.suggestions || []).map(s => s.placePrediction && s.placePrediction.text && s.placePrediction.text.text).filter(Boolean);
+}
+/* Free OpenStreetMap search (Photon). Used when there is no Google key or Google fails. */
+async function freeSuggest(q) {
+  const r = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=${NEAR.lat}&lon=${NEAR.lng}&limit=10&lang=en`);
+  const j = await r.json();
+  const texts = (j.features || []).map(f => f.properties || {}).filter(p => p.countrycode === 'US').map(p => {
+    const street = [p.housenumber, p.street].filter(Boolean).join(' ');
+    return [p.name, street, p.city, [p.state, p.postcode].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  });
+  return [...new Set(texts)].slice(0, 5);
+}
+
 function attachAutocomplete(input) {
   const list = document.createElement('ul');
   list.className = 'sugg hidden'; list.setAttribute('role', 'listbox');
   input.parentElement.appendChild(list);
   let token = newToken(), timer = null, seq = 0;
-  input.addEventListener('input', () => {
+
+  const render = (recent, found) => {
+    const seen = recent.map(t => t.toLowerCase());
+    const rows = recent.map(t => ({ t, icon: '🕘' }))
+      .concat(found.filter(t => !seen.includes(t.toLowerCase())).map(t => ({ t, icon: '📍' })));
+    list.innerHTML = rows.map(x => `<li role="option" data-value="${esc(x.t)}"><span aria-hidden="true">${x.icon}</span> ${esc(x.t)}</li>`).join('');
+    list.classList.toggle('hidden', !rows.length);
+  };
+  const update = () => {
     clearTimeout(timer);
+    const my = ++seq;
     const q = input.value.trim();
-    if (q.length < 3) { list.classList.add('hidden'); return; }
+    const recent = getRecent().filter(a => a.toLowerCase().includes(q.toLowerCase()) && a !== q);
+    render(recent, []);
+    if (q.length < 3) return;
     timer = setTimeout(async () => {
-      const my = ++seq;
-      try {
-        const r = await fetch('https://places.googleapis.com/v1/places:autocomplete', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': C.GOOGLE_MAPS_KEY },
-          body: JSON.stringify({ input: q, sessionToken: token, includedRegionCodes: [C.COUNTRY] })
-        });
-        const j = await r.json();
-        if (my !== seq) return;
-        const items = (j.suggestions || []).map(s => s.placePrediction && s.placePrediction.text && s.placePrediction.text.text).filter(Boolean);
-        list.innerHTML = items.map(t => `<li role="option">${esc(t)}</li>`).join('');
-        list.classList.toggle('hidden', !items.length);
-      } catch (e) { list.classList.add('hidden'); }
-    }, 250);
-  });
-  list.addEventListener('pointerdown', e => {
+      let found = [];
+      try { found = DEMO ? await freeSuggest(q) : await googleSuggest(q, token); }
+      catch (e) { if (!DEMO) found = await freeSuggest(q).catch(() => []); }
+      if (my === seq && document.activeElement === input) render(recent, found);
+    }, 350);
+  };
+  input.addEventListener('input', update);
+  input.addEventListener('focus', update);
+  list.addEventListener('pointerdown', e => e.preventDefault());   // keep focus while choosing or scrolling
+  list.addEventListener('click', e => {
     const li = e.target.closest('li'); if (!li) return;
-    e.preventDefault(); input.value = li.textContent; list.classList.add('hidden'); token = newToken();
+    input.value = li.dataset.value; seq++; clearTimeout(timer); list.classList.add('hidden'); token = newToken();
   });
-  input.addEventListener('blur', () => setTimeout(() => list.classList.add('hidden'), 150));
+  input.addEventListener('blur', () => { seq++; clearTimeout(timer); list.classList.add('hidden'); });
 }
-if (!DEMO) { attachAutocomplete($('pickup')); attachAutocomplete($('dropoff')); }
+attachAutocomplete($('pickup')); attachAutocomplete($('dropoff'));
 
 /* ---------- Distance (Google Routes API) ---------- */
 function demoMiles(a, b) {
@@ -347,6 +383,7 @@ function stepValid(n) {
 $('nextBtn').onclick = () => {
   showErr('');
   if (!stepValid(step)) return;
+  if (step === 1) saveRecent(val('pickup'), val('dropoff'));
   if (step === 2) {
     ref = 'FB-' + Math.random().toString(36).slice(2, 8).toUpperCase();
     renderSummary(); go(3); loadQuote();

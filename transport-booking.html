@@ -92,9 +92,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       </div>
       <div id="returnBox" class="hidden grid sm:grid-cols-2 gap-4">
         <div><label class="lbl" for="returnDate">Return date</label><input id="returnDate" type="date" class="inp"></div>
-        <div><label class="lbl" for="returnTime">Return pick-up time</label><select id="returnTime" class="inp"></select></div>
+        <div><label class="lbl" for="returnTime">Drop off time</label><select id="returnTime" class="inp"></select></div>
       </div>
-      <p class="text-xs text-brand-muted">Regular hours are 9am to 6pm. Rides outside those hours include an after-hours fee, shown in your price.</p>
     </section>
 
     <!-- STEP 2 -->
@@ -200,14 +199,17 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 const DEMO = !C.GOOGLE_MAPS_KEY || C.GOOGLE_MAPS_KEY.indexOf('YOUR_') === 0;
 let step = 1, quoteOk = false, quoteSeq = 0, quote = null, miles = 0, ref = '';
 
-/* ---------- time slots 7:00 AM - 8:00 PM, every 30 min ---------- */
+/* ---------- time slots, full hours: pick-up 8 AM - 4 PM, drop off 4 PM - 8 PM ---------- */
 (function(){
-  let html = '<option value="">Select time</option>';
-  for (let m = 7*60; m <= 20*60; m += 30) {
-    const h = Math.floor(m/60), mm = m % 60;
-    html += `<option value="${String(h).padStart(2,'0')}:${String(mm).padStart(2,'0')}">${FB.t12(String(h).padStart(2,'0') + ':' + String(mm).padStart(2,'0'))}</option>`;
-  }
-  $('time').innerHTML = html; $('returnTime').innerHTML = html;
+  const slots = (from, to) => {
+    let html = '<option value="">Select time</option>';
+    for (let h = from; h <= to; h++) {
+      const t = String(h).padStart(2,'0') + ':00';
+      html += `<option value="${t}">${FB.t12(t)}</option>`;
+    }
+    return html;
+  };
+  $('time').innerHTML = slots(8, 16); $('returnTime').innerHTML = slots(16, 20);
 })();
 
 const todayStr = (() => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); })();

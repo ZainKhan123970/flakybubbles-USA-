@@ -199,7 +199,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 const DEMO = !C.GOOGLE_MAPS_KEY || C.GOOGLE_MAPS_KEY.indexOf('YOUR_') === 0;
 let step = 1, quoteOk = false, quoteSeq = 0, quote = null, miles = 0, ref = '';
 
-/* ---------- time slots, full hours: pick-up 8 AM - 4 PM, drop off 4 PM - 8 PM ---------- */
+/* ---------- time slots, full hours: pick-up 8 AM - 4 PM, drop off 12 PM - 8 PM ---------- */
 (function(){
   const slots = (from, to) => {
     let html = '<option value="">Select time</option>';
@@ -209,7 +209,7 @@ let step = 1, quoteOk = false, quoteSeq = 0, quote = null, miles = 0, ref = '';
     }
     return html;
   };
-  $('time').innerHTML = slots(8, 16); $('returnTime').innerHTML = slots(16, 20);
+  $('time').innerHTML = slots(8, 16); $('returnTime').innerHTML = slots(12, 20);
 })();
 
 const todayStr = (() => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); })();
